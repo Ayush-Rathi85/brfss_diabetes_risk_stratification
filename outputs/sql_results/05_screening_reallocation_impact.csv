@@ -1,0 +1,5 @@
+triage_segment,n_sample,weighted_us_pop_pct,weighted_diab_pct,weighted_mean_risk
+Both Flagged (Consensus Priority),113789,26.8,26.6,0.605
+Newly Captured by SDOH Model (Missed by USPSTF),111603,19.7,24.7,0.587
+"De-Intensified (Low SDOH Risk, USPSTF Only)",54647,14.3,3.0,0.154
+Low Risk (Standard 5-Yr Interval),120554,39.2,1.8,0.095

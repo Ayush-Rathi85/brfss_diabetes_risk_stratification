@@ -1,0 +1,847 @@
+{
+  "n_raw": 457670,
+  "n_binary": 441934,
+  "n_train": 353547,
+  "n_test": 88387,
+  "n_features": 39,
+  "eda_target_counts": {
+    "Confirmed Diabetes (1)": 65809,
+    "Gestational Only (2)": 3395,
+    "No Diabetes (3)": 376125,
+    "Pre-Diabetes / Borderline (4)": 11307,
+    "Missing / DK / Refused": 1034
+  },
+  "unweighted_prev_pct": 14.89,
+  "weighted_prev_pct": 12.98,
+  "bmi_stats": {
+    "overall_mean": 28.48,
+    "overall_sd": 6.53,
+    "diabetic_mean": 31.47,
+    "nondiabetic_mean": 27.95,
+    "diff": 3.52,
+    "welch_t": 111.57,
+    "p_value": 0.0
+  },
+  "income_gradient": [
+    {
+      "income": 1,
+      "label": "<$10K",
+      "n": 9726,
+      "unweighted_pct": 18.92,
+      "weighted_pct": 16.12
+    },
+    {
+      "income": 2,
+      "label": "$10-15K",
+      "n": 9940,
+      "unweighted_pct": 26.01,
+      "weighted_pct": 23.87
+    },
+    {
+      "income": 3,
+      "label": "$15-20K",
+      "n": 12948,
+      "unweighted_pct": 24.19,
+      "weighted_pct": 21.86
+    },
+    {
+      "income": 4,
+      "label": "$20-25K",
+      "n": 18926,
+      "unweighted_pct": 23.01,
+      "weighted_pct": 21.32
+    },
+    {
+      "income": 5,
+      "label": "$25-35K",
+      "n": 40020,
+      "unweighted_pct": 19.61,
+      "weighted_pct": 17.32
+    },
+    {
+      "income": 6,
+      "label": "$35-50K",
+      "n": 47797,
+      "unweighted_pct": 17.45,
+      "weighted_pct": 15.23
+    },
+    {
+      "income": 7,
+      "label": "$50-75K",
+      "n": 58794,
+      "unweighted_pct": 15.13,
+      "weighted_pct": 12.6
+    },
+    {
+      "income": 8,
+      "label": "$75-100K",
+      "n": 50252,
+      "unweighted_pct": 12.7,
+      "weighted_pct": 10.86
+    },
+    {
+      "income": 9,
+      "label": "$100-150K",
+      "n": 54394,
+      "unweighted_pct": 10.78,
+      "weighted_pct": 9.89
+    },
+    {
+      "income": 10,
+      "label": "$150-200K",
+      "n": 25992,
+      "unweighted_pct": 8.57,
+      "weighted_pct": 7.42
+    },
+    {
+      "income": 11,
+      "label": ">=$200K",
+      "n": 29065,
+      "unweighted_pct": 6.89,
+      "weighted_pct": 6.71
+    }
+  ],
+  "education_gradient": [
+    {
+      "education": 1,
+      "label": "Never Attended",
+      "n": 660,
+      "unweighted_pct": 28.94,
+      "weighted_pct": 24.6
+    },
+    {
+      "education": 2,
+      "label": "Elementary (1-8)",
+      "n": 8577,
+      "unweighted_pct": 25.1,
+      "weighted_pct": 24.46
+    },
+    {
+      "education": 3,
+      "label": "Some HS",
+      "n": 16293,
+      "unweighted_pct": 20.63,
+      "weighted_pct": 17.8
+    },
+    {
+      "education": 4,
+      "label": "HS Graduate",
+      "n": 111759,
+      "unweighted_pct": 17.04,
+      "weighted_pct": 13.46
+    },
+    {
+      "education": 5,
+      "label": "Some College",
+      "n": 116337,
+      "unweighted_pct": 16.78,
+      "weighted_pct": 13.75
+    },
+    {
+      "education": 6,
+      "label": "College Graduate",
+      "n": 186115,
+      "unweighted_pct": 11.42,
+      "weighted_pct": 9.36
+    }
+  ],
+  "age_gradient": [
+    {
+      "age_group": 1,
+      "label": "18-24",
+      "n": 29258,
+      "unweighted_pct": 1.43,
+      "weighted_pct": 1.76
+    },
+    {
+      "age_group": 2,
+      "label": "25-29",
+      "n": 23206,
+      "unweighted_pct": 1.94,
+      "weighted_pct": 1.94
+    },
+    {
+      "age_group": 3,
+      "label": "30-34",
+      "n": 25400,
+      "unweighted_pct": 2.94,
+      "weighted_pct": 3.24
+    },
+    {
+      "age_group": 4,
+      "label": "35-39",
+      "n": 27832,
+      "unweighted_pct": 4.47,
+      "weighted_pct": 4.54
+    },
+    {
+      "age_group": 5,
+      "label": "40-44",
+      "n": 29746,
+      "unweighted_pct": 7.18,
+      "weighted_pct": 7.6
+    },
+    {
+      "age_group": 6,
+      "label": "45-49",
+      "n": 27895,
+      "unweighted_pct": 11.08,
+      "weighted_pct": 12.37
+    },
+    {
+      "age_group": 7,
+      "label": "50-54",
+      "n": 30402,
+      "unweighted_pct": 15.52,
+      "weighted_pct": 16.71
+    },
+    {
+      "age_group": 8,
+      "label": "55-59",
+      "n": 33509,
+      "unweighted_pct": 18.3,
+      "weighted_pct": 20.56
+    },
+    {
+      "age_group": 9,
+      "label": "60-64",
+      "n": 41708,
+      "unweighted_pct": 20.39,
+      "weighted_pct": 22.0
+    },
+    {
+      "age_group": 10,
+      "label": "65-69",
+      "n": 45936,
+      "unweighted_pct": 21.94,
+      "weighted_pct": 24.24
+    },
+    {
+      "age_group": 11,
+      "label": "70-74",
+      "n": 43093,
+      "unweighted_pct": 23.66,
+      "weighted_pct": 26.03
+    },
+    {
+      "age_group": 12,
+      "label": "75-79",
+      "n": 35553,
+      "unweighted_pct": 24.88,
+      "weighted_pct": 26.53
+    },
+    {
+      "age_group": 13,
+      "label": "80+",
+      "n": 40425,
+      "unweighted_pct": 20.44,
+      "weighted_pct": 22.77
+    }
+  ],
+  "weighted_aor_table": [
+    {
+      "predictor": "income_z (per 1 SD)",
+      "aOR": 0.7743,
+      "ci_95_low": 0.7532,
+      "ci_95_high": 0.7959,
+      "p_value": 4.744735802880089e-74,
+      "n_complete": 338835
+    },
+    {
+      "predictor": "education_z (per 1 SD)",
+      "aOR": 0.887,
+      "ci_95_low": 0.8625,
+      "ci_95_high": 0.9121,
+      "p_value": 4.6255345858898514e-17,
+      "n_complete": 338835
+    },
+    {
+      "predictor": "age_z (per 1 SD)",
+      "aOR": 2.503,
+      "ci_95_low": 2.437,
+      "ci_95_high": 2.5707,
+      "p_value": 0.0,
+      "n_complete": 338835
+    },
+    {
+      "predictor": "bmi_z (per 1 SD)",
+      "aOR": 1.6647,
+      "ci_95_low": 1.6226,
+      "ci_95_high": 1.708,
+      "p_value": 0.0,
+      "n_complete": 338835
+    },
+    {
+      "predictor": "female",
+      "aOR": 0.7608,
+      "ci_95_low": 0.7239,
+      "ci_95_high": 0.7997,
+      "p_value": 5.5708556634202236e-27,
+      "n_complete": 338835
+    }
+  ],
+  "comorbidity_table": [
+    {
+      "condition": "Kidney Disease",
+      "col": "kidney_disease",
+      "diabetic_unw_pct": 14.7,
+      "nondiab_unw_pct": 3.5,
+      "unweighted_or": 4.7,
+      "diabetic_w_pct": 13.5,
+      "nondiab_w_pct": 2.7,
+      "weighted_or": 5.65,
+      "p_value": 0.0
+    },
+    {
+      "condition": "Coronary Heart Disease",
+      "col": "coronary_heart_disease",
+      "diabetic_unw_pct": 15.4,
+      "nondiab_unw_pct": 4.7,
+      "unweighted_or": 3.71,
+      "diabetic_w_pct": 12.6,
+      "nondiab_w_pct": 3.0,
+      "weighted_or": 4.62,
+      "p_value": 0.0
+    },
+    {
+      "condition": "Heart Attack",
+      "col": "heart_attack",
+      "diabetic_unw_pct": 14.5,
+      "nondiab_unw_pct": 4.3,
+      "unweighted_or": 3.77,
+      "diabetic_w_pct": 12.8,
+      "nondiab_w_pct": 3.1,
+      "weighted_or": 4.61,
+      "p_value": 0.0
+    },
+    {
+      "condition": "Stroke",
+      "col": "stroke",
+      "diabetic_unw_pct": 10.2,
+      "nondiab_unw_pct": 3.5,
+      "unweighted_or": 3.14,
+      "diabetic_w_pct": 9.7,
+      "nondiab_w_pct": 2.5,
+      "weighted_or": 4.14,
+      "p_value": 0.0
+    },
+    {
+      "condition": "Arthritis",
+      "col": "arthritis",
+      "diabetic_unw_pct": 54.3,
+      "nondiab_unw_pct": 31.1,
+      "unweighted_or": 2.64,
+      "diabetic_w_pct": 48.3,
+      "nondiab_w_pct": 23.0,
+      "weighted_or": 3.13,
+      "p_value": 0.0
+    },
+    {
+      "condition": "COPD",
+      "col": "copd",
+      "diabetic_unw_pct": 14.9,
+      "nondiab_unw_pct": 6.8,
+      "unweighted_or": 2.43,
+      "diabetic_w_pct": 12.9,
+      "nondiab_w_pct": 5.2,
+      "weighted_or": 2.72,
+      "p_value": 0.0
+    },
+    {
+      "condition": "Asthma",
+      "col": "asthma",
+      "diabetic_unw_pct": 20.3,
+      "nondiab_unw_pct": 14.8,
+      "unweighted_or": 1.47,
+      "diabetic_w_pct": 20.4,
+      "nondiab_w_pct": 14.9,
+      "weighted_or": 1.47,
+      "p_value": 3.0537258372921245e-280
+    },
+    {
+      "condition": "Depression",
+      "col": "depression",
+      "diabetic_unw_pct": 25.4,
+      "nondiab_unw_pct": 20.1,
+      "unweighted_or": 1.35,
+      "diabetic_w_pct": 24.9,
+      "nondiab_w_pct": 20.2,
+      "weighted_or": 1.3,
+      "p_value": 8.66027740501532e-207
+    }
+  ],
+  "model_benchmarks": [
+    {
+      "model": "HistGradBoost",
+      "roc_auc": 0.8231,
+      "weighted_roc_auc": 0.848,
+      "avg_prec": 0.4378,
+      "bal_acc": 0.7458,
+      "f1_diab": 0.4501,
+      "precision": 0.3137,
+      "recall": 0.7963,
+      "accuracy": 0.7103,
+      "train_sec": 8.6,
+      "test_sec": 0.4
+    },
+    {
+      "model": "LightGBM (base)",
+      "roc_auc": 0.8229,
+      "weighted_roc_auc": 0.8472,
+      "avg_prec": 0.4363,
+      "bal_acc": 0.746,
+      "f1_diab": 0.4535,
+      "precision": 0.3187,
+      "recall": 0.7859,
+      "accuracy": 0.718,
+      "train_sec": 8.8,
+      "test_sec": 1.0
+    },
+    {
+      "model": "LightGBM (Optuna)",
+      "roc_auc": 0.8222,
+      "weighted_roc_auc": 0.8464,
+      "avg_prec": 0.4367,
+      "bal_acc": 0.7451,
+      "f1_diab": 0.448,
+      "precision": 0.3111,
+      "recall": 0.8002,
+      "accuracy": 0.7064,
+      "train_sec": 8.7,
+      "test_sec": 0.66
+    },
+    {
+      "model": "Random Forest",
+      "roc_auc": 0.8178,
+      "weighted_roc_auc": 0.8412,
+      "avg_prec": 0.4208,
+      "bal_acc": 0.7421,
+      "f1_diab": 0.4536,
+      "precision": 0.3221,
+      "recall": 0.7667,
+      "accuracy": 0.7249,
+      "train_sec": 31.6,
+      "test_sec": 0.69
+    },
+    {
+      "model": "Logistic Regression",
+      "roc_auc": 0.811,
+      "weighted_roc_auc": 0.8349,
+      "avg_prec": 0.4137,
+      "bal_acc": 0.7362,
+      "f1_diab": 0.4476,
+      "precision": 0.3178,
+      "recall": 0.7564,
+      "accuracy": 0.722,
+      "train_sec": 9.4,
+      "test_sec": 0.06
+    }
+  ],
+  "best_model_name": "HistGradBoost",
+  "best_lgb_params": {
+    "n_estimators": 289,
+    "learning_rate": 0.020824306666550746,
+    "num_leaves": 35,
+    "max_depth": 5,
+    "min_child_samples": 94,
+    "colsample_bytree": 0.6085396127095584,
+    "subsample": 0.9486212527455788
+  },
+  "ablation_study": [
+    {
+      "variant": "Full Model (All 39 Features)",
+      "n_features": 39,
+      "roc_auc": 0.8233,
+      "avg_prec": 0.4374,
+      "bal_acc": 0.7464,
+      "f1": 0.4527,
+      "delta_auc": 0.0
+    },
+    {
+      "variant": "Clinical-Only (SDOH Excluded)",
+      "n_features": 27,
+      "roc_auc": 0.8216,
+      "avg_prec": 0.4359,
+      "bal_acc": 0.7437,
+      "f1": 0.449,
+      "delta_auc": -0.0017
+    },
+    {
+      "variant": "SDOH-Only (Clinical Excluded)",
+      "n_features": 12,
+      "roc_auc": 0.7609,
+      "avg_prec": 0.3344,
+      "bal_acc": 0.6942,
+      "f1": 0.3903,
+      "delta_auc": -0.0624
+    },
+    {
+      "variant": "Age + BMI Baseline",
+      "n_features": 2,
+      "roc_auc": 0.7413,
+      "avg_prec": 0.3045,
+      "bal_acc": 0.6776,
+      "f1": 0.3745,
+      "delta_auc": -0.082
+    }
+  ],
+  "threshold_tradeoffs": [
+    {
+      "threshold": 0.15,
+      "precision": 0.209,
+      "recall": 0.973,
+      "f1": 0.344,
+      "specificity": 0.355,
+      "fpr": 0.645,
+      "recommended_for": "Mass screening (max sensitivity)"
+    },
+    {
+      "threshold": 0.25,
+      "precision": 0.237,
+      "recall": 0.944,
+      "f1": 0.379,
+      "specificity": 0.468,
+      "fpr": 0.532,
+      "recommended_for": "Community health outreach"
+    },
+    {
+      "threshold": 0.35,
+      "precision": 0.263,
+      "recall": 0.901,
+      "f1": 0.407,
+      "specificity": 0.558,
+      "fpr": 0.442,
+      "recommended_for": "GP-level triage referral"
+    },
+    {
+      "threshold": 0.5,
+      "precision": 0.314,
+      "recall": 0.796,
+      "f1": 0.45,
+      "specificity": 0.695,
+      "fpr": 0.305,
+      "recommended_for": "Standard clinical threshold"
+    },
+    {
+      "threshold": 0.65,
+      "precision": 0.388,
+      "recall": 0.608,
+      "f1": 0.474,
+      "specificity": 0.832,
+      "fpr": 0.168,
+      "recommended_for": "Specialist referral (high precision)"
+    },
+    {
+      "threshold": 0.75,
+      "precision": 0.464,
+      "recall": 0.415,
+      "f1": 0.438,
+      "specificity": 0.916,
+      "fpr": 0.084,
+      "recommended_for": "Intensive intervention prioritisation"
+    }
+  ],
+  "subgroup_age_auc": [
+    {
+      "age_band": "Young (18-44)",
+      "n": 26857,
+      "unweighted_prev_pct": 3.7,
+      "weighted_prev_pct": 3.9,
+      "roc_auc": 0.834
+    },
+    {
+      "age_band": "Middle-Aged (45-64)",
+      "n": 26742,
+      "unweighted_prev_pct": 16.9,
+      "weighted_prev_pct": 18.4,
+      "roc_auc": 0.798
+    },
+    {
+      "age_band": "Older (65-74)",
+      "n": 18064,
+      "unweighted_prev_pct": 22.3,
+      "weighted_prev_pct": 23.4,
+      "roc_auc": 0.767
+    },
+    {
+      "age_band": "Elderly (75+)",
+      "n": 15134,
+      "unweighted_prev_pct": 22.6,
+      "weighted_prev_pct": 25.4,
+      "roc_auc": 0.736
+    }
+  ],
+  "shap_top12": [
+    {
+      "feature": "general_health",
+      "mean_abs_shap": 0.4771,
+      "direction": "Increases Risk (+)"
+    },
+    {
+      "feature": "age_x_bmi",
+      "mean_abs_shap": 0.4522,
+      "direction": "Increases Risk (+)"
+    },
+    {
+      "feature": "last_checkup",
+      "mean_abs_shap": 0.3032,
+      "direction": "Protective (-)"
+    },
+    {
+      "feature": "age_cont",
+      "mean_abs_shap": 0.2018,
+      "direction": "Increases Risk (+)"
+    },
+    {
+      "feature": "age_group",
+      "mean_abs_shap": 0.1409,
+      "direction": "Increases Risk (+)"
+    },
+    {
+      "feature": "race_ethnicity",
+      "mean_abs_shap": 0.1322,
+      "direction": "Increases Risk (+)"
+    },
+    {
+      "feature": "alcohol_use",
+      "mean_abs_shap": 0.132,
+      "direction": "Protective (-)"
+    },
+    {
+      "feature": "personal_doctor",
+      "mean_abs_shap": 0.123,
+      "direction": "Increases Risk (+)"
+    },
+    {
+      "feature": "sex",
+      "mean_abs_shap": 0.1195,
+      "direction": "Protective (-)"
+    },
+    {
+      "feature": "bmi",
+      "mean_abs_shap": 0.1077,
+      "direction": "Increases Risk (+)"
+    },
+    {
+      "feature": "comorbidity_count",
+      "mean_abs_shap": 0.0702,
+      "direction": "Increases Risk (+)"
+    },
+    {
+      "feature": "kidney_disease",
+      "mean_abs_shap": 0.0628,
+      "direction": "Increases Risk (+)"
+    }
+  ],
+  "risk_tiers": [
+    {
+      "tier": "Low",
+      "count": 126445,
+      "unweighted_pct": 28.6,
+      "weighted_pct": 37.9,
+      "weighted_diab_prev_pct": 1.2
+    },
+    {
+      "tier": "Moderate",
+      "count": 67356,
+      "unweighted_pct": 15.2,
+      "weighted_pct": 15.8,
+      "weighted_diab_prev_pct": 4.5
+    },
+    {
+      "tier": "High",
+      "count": 80141,
+      "unweighted_pct": 18.1,
+      "weighted_pct": 15.5,
+      "weighted_diab_prev_pct": 10.9
+    },
+    {
+      "tier": "Very High",
+      "count": 167992,
+      "unweighted_pct": 38.0,
+      "weighted_pct": 30.8,
+      "weighted_diab_prev_pct": 32.9
+    }
+  ],
+  "sdoh_quartiles": [
+    {
+      "quartile": "Q1 (Lowest)",
+      "range": "0.00-0.10",
+      "n": 110237,
+      "mean_risk": 0.306,
+      "unweighted_diab_pct": 9.8,
+      "weighted_diab_pct": 8.4,
+      "mean_bmi": 27.5,
+      "mean_age": 55.3
+    },
+    {
+      "quartile": "Q2",
+      "range": "0.10-0.22",
+      "n": 110236,
+      "mean_risk": 0.366,
+      "unweighted_diab_pct": 13.2,
+      "weighted_diab_pct": 11.0,
+      "mean_bmi": 28.4,
+      "mean_age": 55.4
+    },
+    {
+      "quartile": "Q3",
+      "range": "0.22-0.40",
+      "n": 110236,
+      "mean_risk": 0.42,
+      "unweighted_diab_pct": 16.6,
+      "weighted_diab_pct": 13.4,
+      "mean_bmi": 28.8,
+      "mean_age": 56.1
+    },
+    {
+      "quartile": "Q4 (Highest)",
+      "range": "0.40-1.00",
+      "n": 110237,
+      "mean_risk": 0.465,
+      "unweighted_diab_pct": 20.0,
+      "weighted_diab_pct": 17.6,
+      "mean_bmi": 29.2,
+      "mean_age": 53.3
+    }
+  ],
+  "hm_race_edu": {
+    "Asian": {
+      "<HS": 0.4,
+      "HS Grad": 0.25,
+      "College+": 0.25
+    },
+    "White": {
+      "<HS": 0.43,
+      "HS Grad": 0.36,
+      "College+": 0.31
+    },
+    "Hispanic": {
+      "<HS": 0.43,
+      "HS Grad": 0.28,
+      "College+": 0.29
+    },
+    "Multiracial": {
+      "<HS": 0.39,
+      "HS Grad": 0.29,
+      "College+": 0.31
+    },
+    "Other": {
+      "<HS": 0.45,
+      "HS Grad": 0.42,
+      "College+": 0.38
+    },
+    "Pacific Isl": {
+      "<HS": 0.4,
+      "HS Grad": 0.34,
+      "College+": 0.35
+    },
+    "Am Indian/AN": {
+      "<HS": 0.49,
+      "HS Grad": 0.4,
+      "College+": 0.4
+    },
+    "Black": {
+      "<HS": 0.54,
+      "HS Grad": 0.41,
+      "College+": 0.4
+    }
+  },
+  "hm_age_inc": {
+    "18-24": {
+      "Low (<$25K)": 0.1,
+      "Mid ($25-75K)": 0.08,
+      "High (>$75K)": 0.07
+    },
+    "25-29": {
+      "Low (<$25K)": 0.14,
+      "Mid ($25-75K)": 0.1,
+      "High (>$75K)": 0.08
+    },
+    "30-34": {
+      "Low (<$25K)": 0.2,
+      "Mid ($25-75K)": 0.15,
+      "High (>$75K)": 0.1
+    },
+    "35-39": {
+      "Low (<$25K)": 0.29,
+      "Mid ($25-75K)": 0.2,
+      "High (>$75K)": 0.14
+    },
+    "40-44": {
+      "Low (<$25K)": 0.38,
+      "Mid ($25-75K)": 0.3,
+      "High (>$75K)": 0.2
+    },
+    "45-49": {
+      "Low (<$25K)": 0.49,
+      "Mid ($25-75K)": 0.41,
+      "High (>$75K)": 0.28
+    },
+    "50-54": {
+      "Low (<$25K)": 0.61,
+      "Mid ($25-75K)": 0.48,
+      "High (>$75K)": 0.36
+    },
+    "55-59": {
+      "Low (<$25K)": 0.65,
+      "Mid ($25-75K)": 0.53,
+      "High (>$75K)": 0.4
+    },
+    "60-64": {
+      "Low (<$25K)": 0.67,
+      "Mid ($25-75K)": 0.56,
+      "High (>$75K)": 0.44
+    },
+    "65-69": {
+      "Low (<$25K)": 0.68,
+      "Mid ($25-75K)": 0.58,
+      "High (>$75K)": 0.47
+    },
+    "70-74": {
+      "Low (<$25K)": 0.7,
+      "Mid ($25-75K)": 0.6,
+      "High (>$75K)": 0.5
+    },
+    "75-79": {
+      "Low (<$25K)": 0.69,
+      "Mid ($25-75K)": 0.61,
+      "High (>$75K)": 0.53
+    },
+    "80+": {
+      "Low (<$25K)": 0.66,
+      "Mid ($25-75K)": 0.58,
+      "High (>$75K)": 0.53
+    }
+  },
+  "sql_screening_reallocation": [
+    {
+      "triage_segment": "Both Flagged (Consensus Priority)",
+      "n_sample": 113789,
+      "weighted_us_pop_pct": 26.8,
+      "weighted_diab_pct": 26.6,
+      "weighted_mean_risk": 0.605
+    },
+    {
+      "triage_segment": "Newly Captured by SDOH Model (Missed by USPSTF)",
+      "n_sample": 111603,
+      "weighted_us_pop_pct": 19.7,
+      "weighted_diab_pct": 24.7,
+      "weighted_mean_risk": 0.587
+    },
+    {
+      "triage_segment": "De-Intensified (Low SDOH Risk, USPSTF Only)",
+      "n_sample": 54647,
+      "weighted_us_pop_pct": 14.3,
+      "weighted_diab_pct": 3.0,
+      "weighted_mean_risk": 0.154
+    },
+    {
+      "triage_segment": "Low Risk (Standard 5-Yr Interval)",
+      "n_sample": 120554,
+      "weighted_us_pop_pct": 39.2,
+      "weighted_diab_pct": 1.8,
+      "weighted_mean_risk": 0.095
+    }
+  ]
+}

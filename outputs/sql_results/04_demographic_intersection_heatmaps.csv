@@ -1,0 +1,21 @@
+race_label,education_bracket,n_respondents,weighted_mean_risk,weighted_diab_pct,weighted_very_high_pct,risk_rank
+Black,<HS,2319,0.545,27.2,61.3,1
+Am Indian/AN,<HS,583,0.493,21.9,55.3,2
+Other,<HS,211,0.453,16.5,51.8,3
+Hispanic,<HS,9931,0.426,21.3,44.4,4
+White,<HS,10772,0.426,16.7,45.5,4
+Other,HS Grad,824,0.418,14.4,45.0,5
+Black,HS Grad,9957,0.409,17.4,42.4,6
+Asian,<HS,265,0.402,28.1,40.8,7
+Pacific Isl,<HS,132,0.401,30.9,38.6,8
+Am Indian/AN,HS Grad,2057,0.399,14.6,41.3,9
+Am Indian/AN,College+,3499,0.398,16.4,40.7,10
+Black,College+,21045,0.398,16.1,39.5,10
+Multiracial,<HS,546,0.387,15.9,36.9,11
+Other,College+,2508,0.385,12.2,34.3,12
+White,HS Grad,77958,0.359,13.7,35.1,13
+Pacific Isl,College+,1007,0.355,16.0,31.3,14
+Pacific Isl,HS Grad,791,0.338,12.8,27.4,15
+Multiracial,College+,6837,0.312,10.7,27.5,16
+White,College+,230497,0.31,10.8,26.1,17
+Hispanic,College+,21930,0.294,10.4,24.9,18

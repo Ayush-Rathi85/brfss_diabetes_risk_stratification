@@ -1,0 +1,9 @@
+condition_name,weighted_diabetic_pct,weighted_nondiab_pct,weighted_crude_or
+Kidney Disease,13.5,2.7,5.65
+Coronary Heart Disease,12.6,3.0,4.62
+Heart Attack (MI),12.8,3.1,4.61
+Stroke,9.7,2.5,4.14
+Arthritis,48.3,23.0,3.13
+COPD,12.9,5.2,2.72
+Asthma,20.4,14.9,1.47
+Depression,24.9,20.2,1.3
