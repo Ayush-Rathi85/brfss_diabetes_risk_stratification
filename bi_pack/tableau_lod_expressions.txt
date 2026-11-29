@@ -1,0 +1,62 @@
+// ============================================================================
+// Tableau Survey-Weighted (_LLCPWT) LOD Expressions (14 Production Calculations)
+// Dataset: Official CDC BRFSS 2024 (LLCP2024.XPT, n = 441,934)
+// Author: Ayush Rathi | M.Sc. Data Science (MAHE)
+// ============================================================================
+
+// 1. Global Survey-Weighted US Diabetes Prevalence Baseline (_LLCPWT)
+{ FIXED : SUM([survey_weight] * [target_diabetes]) / SUM([survey_weight]) }
+
+// 2. Unweighted Sample Prevalence (for Bias Comparison)
+{ FIXED : AVG([target_diabetes]) }
+
+// 3. Survey-Weighted Prevalence by Age Group x Income Bracket
+{ FIXED [age_group], [income_bracket] : SUM([survey_weight] * [target_diabetes]) / SUM([survey_weight]) }
+
+// 4. Survey-Weighted Mean Predicted Risk by Race/Ethnicity x Education
+{ FIXED [race_label], [education_bracket] : SUM([survey_weight] * [predicted_risk_score]) / SUM([survey_weight]) }
+
+// 5. Relative Weighted Risk Index vs. US Adult Baseline
+(SUM([survey_weight] * [predicted_risk_score]) / SUM([survey_weight]))
+/ MIN({ FIXED : SUM([survey_weight] * [predicted_risk_score]) / SUM([survey_weight]) })
+
+// 6. Clinical Risk Tier Assignment
+IF [predicted_risk_score] < 0.15 THEN "Low (<0.15)"
+ELSEIF [predicted_risk_score] < 0.30 THEN "Moderate (0.15-0.30)"
+ELSEIF [predicted_risk_score] < 0.50 THEN "High (0.30-0.50)"
+ELSE "Very High (>0.50)"
+END
+
+// 7. Weighted Share of Very High Risk Adults by Race/Ethnicity
+{ FIXED [race_label] : SUM(IF [predicted_risk_score] > 0.50 THEN [survey_weight] ELSE 0 END) / SUM([survey_weight]) }
+
+// 8. Weighted Education Protection Delta within Each Racial Group (<HS minus College+)
+{ FIXED [race_label] : SUM(IF [education_bracket] = "<HS" THEN [survey_weight] * [predicted_risk_score] END) / SUM(IF [education_bracket] = "<HS" THEN [survey_weight] END) }
+-
+{ FIXED [race_label] : SUM(IF [education_bracket] = "College+" THEN [survey_weight] * [predicted_risk_score] END) / SUM(IF [education_bracket] = "College+" THEN [survey_weight] END) }
+
+// 9. Weighted Comorbidity Excess (Diabetic vs. Non-Diabetic by Age Group)
+{ FIXED [age_group] : SUM(IF [target_diabetes] = 1 THEN [survey_weight] * [comorbidity_count] END) / SUM(IF [target_diabetes] = 1 THEN [survey_weight] END) }
+-
+{ FIXED [age_group] : SUM(IF [target_diabetes] = 0 THEN [survey_weight] * [comorbidity_count] END) / SUM(IF [target_diabetes] = 0 THEN [survey_weight] END) }
+
+// 10. USPSTF Standard Screening Eligibility Flag (Age 35-70 & BMI >= 25)
+IF [age_cont] >= 35 AND [age_cont] <= 70 AND [bmi] >= 25 THEN "USPSTF Eligible" ELSE "Not Eligible" END
+
+// 11. SDOH-Aware Triage Reallocation Segment
+IF [age_cont] >= 35 AND [age_cont] <= 70 AND [bmi] >= 25 AND [predicted_risk_score] >= 0.30 THEN "Consensus Priority"
+ELSEIF [predicted_risk_score] >= 0.30 THEN "SDOH Newly Captured"
+ELSEIF [age_cont] >= 35 AND [age_cont] <= 70 AND [bmi] >= 25 THEN "De-Intensified"
+ELSE "Standard 5-Yr"
+END
+
+// 12. Weighted Share of Population Flagged at Dynamic Threshold [p_Risk_Threshold]
+SUM(IF [predicted_risk_score] >= [p_Risk_Threshold] THEN [survey_weight] ELSE 0 END) / SUM([survey_weight])
+
+// 13. Weighted Positive Predictive Value (Precision) at [p_Risk_Threshold]
+SUM(IF [predicted_risk_score] >= [p_Risk_Threshold] AND [target_diabetes] = 1 THEN [survey_weight] ELSE 0 END)
+/ NULLIF(SUM(IF [predicted_risk_score] >= [p_Risk_Threshold] THEN [survey_weight] ELSE 0 END), 0)
+
+// 14. Weighted Sensitivity (Recall) at [p_Risk_Threshold]
+SUM(IF [predicted_risk_score] >= [p_Risk_Threshold] AND [target_diabetes] = 1 THEN [survey_weight] ELSE 0 END)
+/ NULLIF(SUM(IF [target_diabetes] = 1 THEN [survey_weight] ELSE 0 END), 0)

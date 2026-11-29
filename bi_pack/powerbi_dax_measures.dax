@@ -1,0 +1,128 @@
+-- ============================================================================
+-- Power BI DAX Measure Pack (20 Production Survey-Weighted Measures)
+-- Dataset: Official CDC BRFSS 2024 (LLCP2024.XPT, n = 441,934 binary cohort)
+-- Weighting: Official CDC Raking Weight (_LLCPWT -> dim_respondents[survey_weight])
+-- Author: Ayush Rathi | M.Sc. Data Science (MAHE)
+-- ============================================================================
+
+-- [Folder: 01 Core Survey-Weighted KPIs]
+Sample Respondents (Unweighted N) = COUNTROWS(dim_respondents)
+
+Weighted US Adult Population = SUM(dim_respondents[survey_weight])
+
+Unweighted Diabetes Prevalence % =
+DIVIDE(
+    CALCULATE(COUNTROWS(dim_respondents), dim_respondents[target_diabetes] = 1),
+    COUNTROWS(dim_respondents), 0
+)
+
+Weighted Diabetes Prevalence % (_LLCPWT) =
+DIVIDE(
+    SUMX(dim_respondents, dim_respondents[survey_weight] * dim_respondents[target_diabetes]),
+    SUM(dim_respondents[survey_weight]), 0
+)
+
+Survey Weight Bias Correction (pp) =
+([Weighted Diabetes Prevalence % (_LLCPWT)] - [Unweighted Diabetes Prevalence %]) * 100
+
+Weighted Mean Predicted Risk =
+DIVIDE(
+    SUMX(
+        fact_risk_predictions,
+        RELATED(dim_respondents[survey_weight]) * fact_risk_predictions[predicted_risk_score]
+    ),
+    SUM(dim_respondents[survey_weight]), 0
+)
+
+-- [Folder: 02 SDOH Equity Gradients (Weighted)]
+Weighted Low Income Prev % (<$25K) =
+CALCULATE([Weighted Diabetes Prevalence % (_LLCPWT)], fact_sdoh_profile[income_bracket] = "Low (<$25K)")
+
+Weighted High Income Prev % (>$75K) =
+CALCULATE([Weighted Diabetes Prevalence % (_LLCPWT)], fact_sdoh_profile[income_bracket] = "High (>$75K)")
+
+Weighted Income Disparity Ratio =
+DIVIDE([Weighted Low Income Prev % (<$25K)], [Weighted High Income Prev % (>$75K)], 0)
+
+Weighted <HS Prevalence % =
+CALCULATE([Weighted Diabetes Prevalence % (_LLCPWT)], fact_sdoh_profile[education_bracket] = "<HS")
+
+Weighted College+ Prevalence % =
+CALCULATE([Weighted Diabetes Prevalence % (_LLCPWT)], fact_sdoh_profile[education_bracket] = "College+")
+
+Weighted Education Disparity Ratio =
+DIVIDE([Weighted <HS Prevalence %], [Weighted College+ Prevalence %], 0)
+
+-- [Folder: 03 Risk Tiers & Screening Reallocation (Weighted)]
+Weighted Very High Risk Share % (>0.50) =
+DIVIDE(
+    CALCULATE(SUM(dim_respondents[survey_weight]), fact_risk_predictions[risk_tier] = "Very High"),
+    SUM(dim_respondents[survey_weight]), 0
+)
+
+Weighted Low Risk Share % (<0.15) =
+DIVIDE(
+    CALCULATE(SUM(dim_respondents[survey_weight]), fact_risk_predictions[risk_tier] = "Low"),
+    SUM(dim_respondents[survey_weight]), 0
+)
+
+Weighted Newly Captured by SDOH Model % =
+DIVIDE(
+    SUMX(
+        FILTER(
+            dim_respondents,
+            NOT(dim_respondents[age_cont] >= 35 && dim_respondents[age_cont] <= 70 && RELATED(fact_clinical_comorbidities[bmi]) >= 25)
+            && RELATED(fact_risk_predictions[predicted_risk_score]) >= 0.30
+        ),
+        dim_respondents[survey_weight]
+    ),
+    SUM(dim_respondents[survey_weight]), 0
+)
+
+Weighted De-Intensified Share % (USPSTF Only) =
+DIVIDE(
+    SUMX(
+        FILTER(
+            dim_respondents,
+            dim_respondents[age_cont] >= 35 && dim_respondents[age_cont] <= 70
+            && RELATED(fact_clinical_comorbidities[bmi]) >= 25
+            && RELATED(fact_risk_predictions[predicted_risk_score]) < 0.30
+        ),
+        dim_respondents[survey_weight]
+    ),
+    SUM(dim_respondents[survey_weight]), 0
+)
+
+-- [Folder: 04 Real 2024 Comorbidity Burden (Weighted)]
+Weighted Kidney Disease in Diabetics % =
+CALCULATE(
+    DIVIDE(
+        SUMX(fact_clinical_comorbidities, RELATED(dim_respondents[survey_weight]) * fact_clinical_comorbidities[kidney_disease]),
+        SUM(dim_respondents[survey_weight]), 0
+    ),
+    dim_respondents[target_diabetes] = 1
+)
+
+Weighted CHD in Diabetics % =
+CALCULATE(
+    DIVIDE(
+        SUMX(fact_clinical_comorbidities, RELATED(dim_respondents[survey_weight]) * fact_clinical_comorbidities[coronary_heart_disease]),
+        SUM(dim_respondents[survey_weight]), 0
+    ),
+    dim_respondents[target_diabetes] = 1
+)
+
+Weighted Mean BMI (Diabetic) =
+CALCULATE(
+    DIVIDE(
+        SUMX(fact_clinical_comorbidities, RELATED(dim_respondents[survey_weight]) * fact_clinical_comorbidities[bmi]),
+        SUM(dim_respondents[survey_weight]), 0
+    ),
+    dim_respondents[target_diabetes] = 1
+)
+
+Weighted Mean Comorbidity Count =
+DIVIDE(
+    SUMX(fact_clinical_comorbidities, RELATED(dim_respondents[survey_weight]) * fact_clinical_comorbidities[comorbidity_count]),
+    SUM(dim_respondents[survey_weight]), 0
+)
